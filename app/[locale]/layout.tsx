@@ -3,6 +3,7 @@ import { getMessages, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import Navbar from '@/components/shared/navbar';
 import Footer from '@/components/shared/footer';
+import AudioPlayer from '@/components/shared/audio-player';
 import { CartProvider } from '@/lib/context/cart-context';
 import '../globals.css';
 
@@ -35,6 +36,7 @@ export default async function LocaleLayout({
             <Navbar locale={locale} />
             <main className="flex-grow pt-[80px]">{children}</main>
             <Footer locale={locale} />
+            <AudioPlayer locale={locale} variant="floating" />
           </CartProvider>
         </NextIntlClientProvider>
       </body>

@@ -5,6 +5,7 @@ import { Link, usePathname } from '@/lib/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { Menu, X, ShoppingCart, Search, MessageSquare, Globe } from 'lucide-react';
 import LanguageSwitcher from './language-switcher';
+import AudioPlayer from './audio-player';
 import { useCart } from '@/lib/context/cart-context';
 import { db } from '@/lib/supabase/client';
 
@@ -115,6 +116,9 @@ export default function Navbar({ locale }: { locale: string }) {
             <span className="text-xs font-bold px-2.5 py-1 bg-emerald-lighter text-emerald-dark rounded-full border border-emerald-light/25 uppercase">
               PKR
             </span>
+
+            {/* Takbeer Audio Player */}
+            <AudioPlayer locale={locale} variant="navbar" />
 
             {/* Language Switcher */}
             <LanguageSwitcher currentLocale={locale} />
