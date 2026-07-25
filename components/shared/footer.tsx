@@ -8,13 +8,29 @@ import { db } from '@/lib/supabase/client';
 export default function Footer({ locale }: { locale: string }) {
   const currentYear = new Date().getFullYear();
   const [logoUrl, setLogoUrl] = useState<string | null>(null);
+  const [waNumber, setWaNumber] = useState('923001234567');
+  const [email, setEmail] = useState('info@husnatravel.com');
+  const [address, setAddress] = useState('DHA Phase 5, Lahore, Pakistan');
 
   useEffect(() => {
-    const loadLogo = async () => {
+    const loadSettings = async () => {
       const storedLogo = await db.settings.get('site_logo', '/images/logo.jpeg');
       setLogoUrl(storedLogo);
+      const storedWa = await db.settings.get('settings_wa', '923001234567');
+      setWaNumber(storedWa);
+      const storedEmail = await db.settings.get('settings_email', 'info@husnatravel.com');
+      setEmail(storedEmail);
+      const storedAddr = await db.settings.get('settings_address', 'DHA Phase 5, Lahore, Pakistan');
+      setAddress(storedAddr);
     };
-    loadLogo();
+    loadSettings();
+
+    window.addEventListener('husna_db_updated', loadSettings);
+    window.addEventListener('storage', loadSettings);
+    return () => {
+      window.removeEventListener('husna_db_updated', loadSettings);
+      window.removeEventListener('storage', loadSettings);
+    };
   }, []);
 
   const services = [
@@ -56,18 +72,16 @@ export default function Footer({ locale }: { locale: string }) {
           <div className="flex flex-col gap-2.5 text-xs text-gray-400 mt-2">
             <div className="flex items-center gap-2">
               <Phone className="w-4 h-4 text-gold-medium" />
-              <span>+92 300 123 4567</span>
+              <span>+{waNumber.replace(/[^0-9]/g, '')}</span>
             </div>
             <div className="flex items-center gap-2">
               <Mail className="w-4 h-4 text-gold-medium" />
-              <span>info@husnatravel.com</span>
+              <span>{email}</span>
             </div>
             <div className="flex items-center gap-2 items-start">
               <MapPin className="w-4.5 h-4.5 text-gold-medium mt-0.5" />
               <span className="leading-snug">
-                {locale === 'ur'
-                  ? 'ڈی ایچ اے فیز 5، لاہور، پاکستان'
-                  : 'DHA Phase 5, Lahore, Pakistan'}
+                {address}
               </span>
             </div>
           </div>

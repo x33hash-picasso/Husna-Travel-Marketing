@@ -35,6 +35,13 @@ export default function MakkahMadinahExperience({ locale }: { locale: string }) 
       }
     };
     loadJourney();
+
+    window.addEventListener('husna_db_updated', loadJourney);
+    window.addEventListener('storage', loadJourney);
+    return () => {
+      window.removeEventListener('husna_db_updated', loadJourney);
+      window.removeEventListener('storage', loadJourney);
+    };
   }, []);
 
   return (

@@ -240,6 +240,13 @@ const MOCK_FAQS = [
 // LOCAL STORAGE STORE MANAGEMENT
 // ==========================================
 
+export const notifyDbUpdated = () => {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('husna_db_updated'));
+    window.dispatchEvent(new Event('storage'));
+  }
+};
+
 const getStored = (key: string, defaultValue: any) => {
   if (typeof window === 'undefined') return defaultValue;
   try {
@@ -254,31 +261,21 @@ const setStored = (key: string, value: any) => {
   if (typeof window === 'undefined') return;
   try {
     localStorage.setItem(`husna_${key}`, JSON.stringify(value));
+    notifyDbUpdated();
   } catch (e) {
     console.error(e);
   }
 };
 
-// Initialize LocalStorage Database if empty or needs migration
+// Initialize LocalStorage Database if empty without overwriting user changes
 const initLocalDb = () => {
   if (typeof window === 'undefined') return;
-  
-  const migrationKey = 'husna_local_images_loaded_v5';
-  const needsMigration = !localStorage.getItem(migrationKey);
 
-  if (!localStorage.getItem('husna_initialized') || needsMigration) {
-    // Clear old data to force fresh load of local images
-    localStorage.removeItem('husna_categories');
-    localStorage.removeItem('husna_room_types');
-    localStorage.removeItem('husna_products');
-    localStorage.removeItem('husna_packages');
-    localStorage.removeItem('husna_testimonials');
-    localStorage.removeItem('husna_faqs');
-
-    // Force logo path to local image
+  if (!localStorage.getItem('husna_setting_site_logo')) {
     localStorage.setItem('husna_setting_site_logo', JSON.stringify('/images/logo.jpeg'));
+  }
 
-    // Force journey settings path to local images
+  if (!localStorage.getItem('husna_setting_journey_settings')) {
     const journey = {
       makkahImage: '/images/makkah_hero.jpg',
       madinahImage: '/images/islamic_lifestyle.jpg',
@@ -298,8 +295,9 @@ const initLocalDb = () => {
       f2DescUr: 'سفر، ویزا اور ہوٹل سے لے کر کتب اور حرمین کے تبرکات تک مکمل دیکھ بھال۔'
     };
     localStorage.setItem('husna_setting_journey_settings', JSON.stringify(journey));
+  }
 
-    // Force slides path to local images
+  if (!localStorage.getItem('husna_setting_hero_slides')) {
     const slides = [
       {
         image: '/images/makkah_hero.jpg',
@@ -317,20 +315,18 @@ const initLocalDb = () => {
       }
     ];
     localStorage.setItem('husna_setting_hero_slides', JSON.stringify(slides));
-
-    setStored('categories', MOCK_CATEGORIES);
-    setStored('room_types', MOCK_ROOM_TYPES);
-    setStored('products', MOCK_PRODUCTS);
-    setStored('packages', MOCK_PACKAGES);
-    setStored('testimonials', MOCK_TESTIMONIALS);
-    setStored('faqs', MOCK_FAQS);
-    
-    if (!localStorage.getItem('husna_orders')) setStored('orders', []);
-    if (!localStorage.getItem('husna_inquiries')) setStored('inquiries', []);
-
-    localStorage.setItem('husna_initialized', 'true');
-    localStorage.setItem(migrationKey, 'true');
   }
+
+  if (!localStorage.getItem('husna_categories')) setStored('categories', MOCK_CATEGORIES);
+  if (!localStorage.getItem('husna_room_types')) setStored('room_types', MOCK_ROOM_TYPES);
+  if (!localStorage.getItem('husna_products')) setStored('products', MOCK_PRODUCTS);
+  if (!localStorage.getItem('husna_packages')) setStored('packages', MOCK_PACKAGES);
+  if (!localStorage.getItem('husna_testimonials')) setStored('testimonials', MOCK_TESTIMONIALS);
+  if (!localStorage.getItem('husna_faqs')) setStored('faqs', MOCK_FAQS);
+  if (!localStorage.getItem('husna_orders')) setStored('orders', []);
+  if (!localStorage.getItem('husna_inquiries')) setStored('inquiries', []);
+
+  localStorage.setItem('husna_initialized', 'true');
 };
 
 // Execute initialization

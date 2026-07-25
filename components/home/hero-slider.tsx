@@ -54,6 +54,13 @@ export default function HeroSlider({ locale }: { locale: string }) {
       }
     };
     loadSlides();
+
+    window.addEventListener('husna_db_updated', loadSlides);
+    window.addEventListener('storage', loadSlides);
+    return () => {
+      window.removeEventListener('husna_db_updated', loadSlides);
+      window.removeEventListener('storage', loadSlides);
+    };
   }, []);
 
   const startTimer = () => {

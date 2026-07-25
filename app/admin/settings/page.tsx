@@ -63,9 +63,9 @@ export default function AdminSettingsPage() {
   useEffect(() => {
     const fetchSettings = async () => {
       try {
-        const storedWa = localStorage.getItem('husna_settings_wa') || '923001234567';
-        const storedEmail = localStorage.getItem('husna_settings_email') || 'info@husnatravel.com';
-        const storedAddress = localStorage.getItem('husna_settings_address') || 'DHA Phase 5, Lahore, Pakistan';
+        const storedWa = await db.settings.get('settings_wa', '923001234567');
+        const storedEmail = await db.settings.get('settings_email', 'info@husnatravel.com');
+        const storedAddress = await db.settings.get('settings_address', 'DHA Phase 5, Lahore, Pakistan');
         
         setWaNumber(storedWa);
         setEmail(storedEmail);
@@ -91,9 +91,9 @@ export default function AdminSettingsPage() {
   const handleSaveGeneral = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    localStorage.setItem('husna_settings_wa', waNumber);
-    localStorage.setItem('husna_settings_email', email);
-    localStorage.setItem('husna_settings_address', address);
+    await db.settings.set('settings_wa', waNumber);
+    await db.settings.set('settings_email', email);
+    await db.settings.set('settings_address', address);
     await db.settings.set('site_logo', logoUrl);
     setSaved(true);
     setLoading(false);

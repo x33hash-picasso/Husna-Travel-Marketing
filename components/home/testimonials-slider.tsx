@@ -16,6 +16,13 @@ export default function TestimonialsSlider({ locale }: { locale: string }) {
       setTestimonials(data);
     };
     fetchTestimonials();
+
+    window.addEventListener('husna_db_updated', fetchTestimonials);
+    window.addEventListener('storage', fetchTestimonials);
+    return () => {
+      window.removeEventListener('husna_db_updated', fetchTestimonials);
+      window.removeEventListener('storage', fetchTestimonials);
+    };
   }, []);
 
   if (testimonials.length === 0) return null;

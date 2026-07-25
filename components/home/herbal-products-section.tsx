@@ -28,6 +28,13 @@ export default function HerbalProductsSection({ locale }: { locale: string }) {
       setProducts(filtered.slice(0, 4));
     };
     fetchProducts();
+
+    window.addEventListener('husna_db_updated', fetchProducts);
+    window.addEventListener('storage', fetchProducts);
+    return () => {
+      window.removeEventListener('husna_db_updated', fetchProducts);
+      window.removeEventListener('storage', fetchProducts);
+    };
   }, []);
 
   if (products.length === 0) return null;

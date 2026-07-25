@@ -20,6 +20,13 @@ export default function UmrahPackagesShowcase({ locale }: { locale: string }) {
       setPackages(data.filter((p: UmrahPackage) => p.published).slice(0, 4));
     };
     fetchPackages();
+
+    window.addEventListener('husna_db_updated', fetchPackages);
+    window.addEventListener('storage', fetchPackages);
+    return () => {
+      window.removeEventListener('husna_db_updated', fetchPackages);
+      window.removeEventListener('storage', fetchPackages);
+    };
   }, []);
 
   const getWhatsAppInquiry = (pkg: UmrahPackage) => {

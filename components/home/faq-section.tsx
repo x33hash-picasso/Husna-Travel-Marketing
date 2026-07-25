@@ -17,6 +17,13 @@ export default function FAQSection({ locale }: { locale: string }) {
       setFaqs(data.slice(0, 6)); // Top 6 questions
     };
     fetchFaqs();
+
+    window.addEventListener('husna_db_updated', fetchFaqs);
+    window.addEventListener('storage', fetchFaqs);
+    return () => {
+      window.removeEventListener('husna_db_updated', fetchFaqs);
+      window.removeEventListener('storage', fetchFaqs);
+    };
   }, []);
 
   const toggleIndex = (index: number) => {

@@ -18,13 +18,23 @@ export default function Navbar({ locale }: { locale: string }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [logoUrl, setLogoUrl] = useState<string | null>(null);
+  const [waNumber, setWaNumber] = useState<string>('923001234567');
 
   useEffect(() => {
-    const loadLogo = async () => {
+    const loadSettings = async () => {
       const storedLogo = await db.settings.get('site_logo', '/images/logo.jpeg');
       setLogoUrl(storedLogo);
+      const storedWa = await db.settings.get('settings_wa', '923001234567');
+      setWaNumber(storedWa);
     };
-    loadLogo();
+    loadSettings();
+
+    window.addEventListener('husna_db_updated', loadSettings);
+    window.addEventListener('storage', loadSettings);
+    return () => {
+      window.removeEventListener('husna_db_updated', loadSettings);
+      window.removeEventListener('storage', loadSettings);
+    };
   }, []);
 
   // Handle scroll event to trigger header animation
@@ -146,7 +156,7 @@ export default function Navbar({ locale }: { locale: string }) {
 
             {/* WhatsApp Floating Action Link */}
             <a
-              href="https://wa.me/923001234567"
+              href={`https://wa.me/${waNumber.replace(/[^0-9]/g, '')}`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-4 py-2 bg-emerald-medium hover:bg-emerald-dark text-white rounded-full font-semibold text-sm shadow-md transition-all duration-300 hover:scale-105"
@@ -230,7 +240,7 @@ export default function Navbar({ locale }: { locale: string }) {
                 <span className="font-bold text-emerald-medium">Pakistan</span>
               </div>
               <a
-                href="https://wa.me/923001234567"
+                href={`https://wa.me/${waNumber.replace(/[^0-9]/g, '')}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full flex items-center justify-center gap-2 py-3 bg-emerald-medium text-white font-semibold rounded-lg hover:bg-emerald-dark transition-all duration-300 shadow-md"
