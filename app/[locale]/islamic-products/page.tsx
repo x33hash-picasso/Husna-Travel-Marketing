@@ -4,6 +4,8 @@ import { db } from '@/lib/supabase/client';
 import ProductsListClient from '@/components/products/products-list-client';
 import { Category } from '@/types';
 
+export const dynamic = 'force-dynamic';
+
 export default async function IslamicProductsPage({
   params
 }: {

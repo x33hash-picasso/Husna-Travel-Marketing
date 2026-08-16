@@ -12,9 +12,7 @@ import TestimonialsSlider from '@/components/home/testimonials-slider';
 import FAQSection from '@/components/home/faq-section';
 import ContactCTA from '@/components/home/contact-cta';
 
-export function generateStaticParams() {
-  return [{ locale: 'en' }, { locale: 'ur' }];
-}
+export const dynamic = 'force-dynamic';
 
 export default async function Page({
   params
