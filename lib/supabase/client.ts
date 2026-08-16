@@ -1,16 +1,13 @@
 import { createClient } from '@supabase/supabase-js';
 
-// Environment variables (with automatic sanitization for trailing slashes, copy-pasted commas, and spaces)
-const rawUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
-const rawKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
-
-export const supabaseUrl = rawUrl.replace(/[\s,]+$/, '').replace(/\/+$/, '').trim();
-export const supabaseAnonKey = rawKey.replace(/[\s,]+$/, '').trim();
+// Environment variables
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
 
 // Detect if Supabase is configured
 export const isSupabaseConfigured = 
-  supabaseUrl !== '' && 
-  supabaseAnonKey !== '' &&
+  supabaseUrl.trim() !== '' && 
+  supabaseAnonKey.trim() !== '' &&
   !supabaseUrl.includes('your_supabase_url');
 
 // Real Supabase client instance (or null if not configured)

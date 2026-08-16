@@ -31,14 +31,6 @@ export default function ImageUploader({
     }
 
     // 2. If Supabase is configured, upload to storage bucket
-    console.log('--- SUPABASE UPLOAD DIAGNOSTICS ---');
-    console.log('isSupabaseConfigured:', isSupabaseConfigured);
-    console.log('Supabase URL:', process.env.NEXT_PUBLIC_SUPABASE_URL);
-    console.log('Anon Key length:', process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.length);
-    console.log('Anon Key prefix:', process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.substring(0, 15));
-    console.log('Target Bucket:', bucket);
-    console.log('Target Folder:', folder);
-
     if (isSupabaseConfigured && supabase) {
       const fileName = `${folder}/${Date.now()}-${file.name.replace(/\s+/g, '-')}`;
       const { data, error: uploadErr } = await supabase.storage

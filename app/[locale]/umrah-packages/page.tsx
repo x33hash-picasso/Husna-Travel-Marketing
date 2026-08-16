@@ -1,9 +1,9 @@
+export const dynamic = 'force-dynamic';
+
 import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { db } from '@/lib/supabase/client';
 import UmrahPackagesListClient from '@/components/packages/umrah-packages-list-client';
-
-export const dynamic = 'force-dynamic';
 
 export default async function UmrahPackagesPage({
   params
